@@ -1,0 +1,23 @@
+# Example ~/.ssh/config for the EWB VPC Peering lab
+# Replace BASTION_PUBLIC_IP with the bastion's current public IPv4 address.
+# The private key (~/.ssh/ewb-lab.pem) stays on the local laptop and is never copied to any server.
+
+Host ewb-bastion
+    HostName BASTION_PUBLIC_IP
+    User ec2-user
+    IdentityFile ~/.ssh/ewb-lab.pem
+    IdentitiesOnly yes
+
+Host ewb-app-a
+    HostName 10.10.2.10
+    User ec2-user
+    IdentityFile ~/.ssh/ewb-lab.pem
+    IdentitiesOnly yes
+    ProxyJump ewb-bastion
+
+Host ewb-app-b
+    HostName 10.20.1.10
+    User ec2-user
+    IdentityFile ~/.ssh/ewb-lab.pem
+    IdentitiesOnly yes
+    ProxyJump ewb-bastion

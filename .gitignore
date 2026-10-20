@@ -1,0 +1,12 @@
+# Never commit private keys or credentials
+*.pem
+*.key
+*.ppk
+id_rsa*
+.ssh/
+*.env
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
